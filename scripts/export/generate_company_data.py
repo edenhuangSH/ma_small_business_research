@@ -18,7 +18,7 @@ except ImportError:
     HAS_OPENPYXL = False
     print("Warning: openpyxl not installed. Install it with: pip3 install openpyxl")
 
-BASE_DIR = Path(__file__).parent.parent
+BASE_DIR = Path(__file__).parent.parent.parent
 DATA_PROCESSED_DIR = BASE_DIR / "data" / "processed"
 OUTPUT_DIR = BASE_DIR
 

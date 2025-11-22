@@ -15,7 +15,7 @@ except ImportError:
     HAS_OPENPYXL = False
     print("Error: openpyxl is required. Install with: pip3 install openpyxl")
 
-BASE_DIR = Path(__file__).parent.parent
+BASE_DIR = Path(__file__).parent.parent.parent
 DB_FILE = BASE_DIR / "ma_companies.db"
 OUTPUT_DIR = BASE_DIR
 

@@ -8,7 +8,7 @@ echo ""
 # Check if company data exists
 if [ ! -f "ma_companies_data.xlsx" ]; then
     echo "Company data not found. Generating company data..."
-    python3 scripts/generate_company_data.py
+    python3 scripts/export/generate_company_data.py
     echo ""
 fi
 

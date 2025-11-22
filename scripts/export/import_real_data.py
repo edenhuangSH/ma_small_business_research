@@ -7,9 +7,9 @@ import pandas as pd
 from pathlib import Path
 import sys
 
-BASE_DIR = Path(__file__).parent.parent
+BASE_DIR = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(BASE_DIR))
-from database_setup import get_connection
+from scripts.database_setup import get_connection
 
 DB_FILE = BASE_DIR / "ma_companies.db"
 
@@ -195,7 +195,7 @@ if __name__ == "__main__":
         sys.exit(1)
     
     # Ensure database exists
-    from database_setup import create_database
+    from scripts.database_setup import create_database
     create_database()
     
     if file_path.suffix.lower() == '.csv':

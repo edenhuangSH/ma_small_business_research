@@ -12,7 +12,10 @@ import sys
 
 BASE_DIR = Path(__file__).parent.parent
 sys.path.insert(0, str(BASE_DIR))
-from database_setup import get_connection
+import sys
+BASE_DIR = Path(__file__).parent.parent.parent
+sys.path.insert(0, str(BASE_DIR))
+from scripts.database_setup import get_connection
 
 DATA_DIR = BASE_DIR / "data" / "real_downloads"
 DATA_DIR.mkdir(parents=True, exist_ok=True)

@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 # Base paths
-BASE_DIR = Path(__file__).parent.parent
+BASE_DIR = Path(__file__).parent.parent.parent
 DATA_RAW_DIR = BASE_DIR / "data" / "raw"
 DATA_RAW_DIR.mkdir(parents=True, exist_ok=True)
 

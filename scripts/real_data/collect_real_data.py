@@ -7,9 +7,11 @@ import requests
 import json
 from pathlib import Path
 from datetime import datetime
-from database_setup import get_connection
+import sys
+BASE_DIR = Path(__file__).parent.parent.parent
+sys.path.insert(0, str(BASE_DIR))
+from scripts.database_setup import get_connection
 
-BASE_DIR = Path(__file__).parent.parent
 DB_FILE = BASE_DIR / "ma_companies.db"
 
 class RealDataCollector:
@@ -234,7 +236,7 @@ class RealDataCollector:
 
 if __name__ == "__main__":
     # Ensure database exists
-    from database_setup import create_database
+    from scripts.database_setup import create_database
     create_database()
     
     collector = RealDataCollector()

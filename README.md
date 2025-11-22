@@ -1,147 +1,193 @@
 # Massachusetts Small Business Research & Visualization
 
-A comprehensive data syndication and visualization platform for analyzing small business data in Massachusetts.
+A comprehensive data syndication and visualization platform for analyzing small business data in Massachusetts. This platform aggregates data from multiple sources, performs statistical analysis, and provides interactive web visualizations.
 
-## Features
+## 🚀 Quick Start
 
-- **Multi-source Data Aggregation**: Collects data from multiple sources including:
-  - Massachusetts Data Hub
-  - U.S. Small Business Administration (SBA)
-  - Public datasets and APIs
-  
-- **Data Analysis**: Performs statistical analysis and trend identification
-
-- **Interactive Web Visualization**: Modern web app with interactive charts and graphs
-
-## Setup
-
-1. Install dependencies:
+### 1. Install Dependencies
 ```bash
 pip3 install -r requirements.txt
 ```
 
-Or install minimal dependencies:
+### 2. Collect and Analyze Data
 ```bash
-pip3 install flask flask-cors requests beautifulsoup4 python-dotenv
+python3 scripts/data_processing/collect_data.py
+python3 scripts/data_processing/analyze_data.py
 ```
 
-2. Collect and analyze data:
-```bash
-python3 scripts/collect_data.py
-python3 scripts/analyze_data.py
-```
-
-3. Generate individual company/LLC data (for detailed analysis):
-```bash
-python3 scripts/generate_company_data.py
-```
-This creates an Excel file with one row per company, including:
-- Company Name, Industry, County, City
-- Business Type, Year Established
-- Number of Employees, Annual Revenue
-- Status, Website, LinkedIn
-
-**⚠️ IMPORTANT: This dataset contains SYNTHETIC/SAMPLE data for demonstration purposes.**
-- Company names, websites, and LinkedIn URLs are algorithmically generated
-- These are NOT real companies or real websites
-- Use this as a template/structure for real data integration
-
-4. Export aggregated data to Excel (optional):
-```bash
-python3 scripts/export_to_excel.py
-```
-This will create an Excel file with multiple sheets containing all processed data.
-
-5. Run the web apps:
+### 3. Run Web Applications
 
 **Aggregated Data Dashboard:**
 ```bash
 python3 app.py
+# Open http://localhost:5000
 ```
-Open your browser to `http://localhost:5000`
 
 **Company-Level Data Dashboard:**
 ```bash
 python3 company_app.py
-```
-Open your browser to `http://localhost:5001`
-
-Or use the convenience script for aggregated data:
-```bash
-./run.sh
+# Open http://localhost:5001
 ```
 
-## Export Options
-
-- **Company-Level Data**: Run `python3 scripts/generate_company_data.py` to create an Excel file with individual company records (one row per company). This is ideal for:
-  - Detailed analysis and filtering
-  - Creating pivot tables
-  - Building custom visualizations
-  - Data exploration and discovery
-  
-  The file includes: `ma_companies_data.xlsx` with columns:
-  - Company Name, Industry, County, City
-  - Business Type, Year Established, Status
-  - Number of Employees, Annual Revenue
-
-- **Aggregated Data Export**: Run `python3 scripts/export_to_excel.py` to create a formatted Excel spreadsheet with multiple sheets:
-  - Summary Metrics
-  - Industry Analysis
-  - Regional Analysis
-  - Growth Trends
-
-- **HTML Results**: Open `results.html` in your browser for a standalone visualization dashboard.
-
-- **Company Dashboard Web App**: Run `python3 company_app.py` to launch an interactive web application for exploring individual company data with:
-  - Search and filter capabilities
-  - Interactive charts and visualizations
-  - Paginated data table
-  - Real-time filtering by industry, county, year
-  - Clickable data source links
-
-## Data Sources
-
-The application aggregates data from multiple sources:
-- **Massachusetts Data Hub**: State business registrations and economic indicators
-- **U.S. Small Business Administration (SBA)**: Small business profiles and loan data
-- **Census Data**: Business counts, employment, and revenue by industry
-- **Regional Data**: County-level business statistics
-
-⚠️ **IMPORTANT:** The current implementation includes **SYNTHETIC/SAMPLE data** for demonstration purposes.
-
-**To get REAL company data:**
-1. See `REAL_DATA_GUIDE.md` for detailed instructions
-2. Run `python3 database_setup.py` to create the database
-3. Use `scripts/collect_real_data.py` to collect from real sources
-4. Export with `scripts/export_from_database.py`
-
-**Real Data Sources:**
-- Massachusetts Open Data Portal (data.mass.gov) - Free, public
-- U.S. Census Bureau API - Free, requires registration
-- SBA API - Free, requires registration
-- MA Secretary of State Business Registry - May require API access or web scraping
-- Commercial data providers (Data Axle, ZoomInfo, etc.)
-
-## Project Structure
+## 📁 Project Structure
 
 ```
-├── app.py                 # Flask web application (aggregated data)
-├── company_app.py         # Flask web application (company-level data)
+ma_small_business_research/
+├── app.py                          # Flask app for aggregated data
+├── company_app.py                  # Flask app for company-level data
+├── database_setup.py               # Database initialization
+├── requirements.txt                # Python dependencies
+├── results.html                    # Standalone HTML dashboard
+│
+├── docs/                           # Documentation
+│   ├── GET_REAL_DATA.md           # Guide to obtaining real data
+│   ├── HOW_TO_GET_REAL_DATA.md    # Step-by-step instructions
+│   ├── QUICK_START_REAL_DATA.md   # Quick start for real data
+│   └── REAL_DATA_GUIDE.md         # Comprehensive real data guide
+│
 ├── scripts/
-│   ├── collect_data.py        # Data collection from multiple sources
-│   ├── analyze_data.py        # Data analysis and aggregation
-│   ├── generate_company_data.py # Generate individual company records
-│   └── export_to_excel.py     # Export aggregated data to Excel
+│   ├── database_setup.py          # Database schema setup
+│   │
+│   ├── data_processing/           # Data collection & analysis
+│   │   ├── collect_data.py        # Collect from multiple sources
+│   │   └── analyze_data.py        # Analyze and aggregate data
+│   │
+│   ├── export/                    # Data export & generation
+│   │   ├── generate_company_data.py  # Generate company records
+│   │   ├── export_to_excel.py        # Export aggregated data
+│   │   ├── import_real_data.py       # Import real data from CSV/Excel
+│   │   └── export_from_database.py  # Export real data to Excel
+│   │
+│   └── real_data/                 # Real data collection
+│       ├── collect_real_data.py   # Collect from real APIs
+│       ├── fetch_real_companies.py # Fetch from OpenCorporates
+│       ├── download_ma_business_data.py # Download from data.mass.gov
+│       └── get_real_ma_companies.py    # Get real MA companies
+│
 ├── data/
-│   ├── raw/               # Raw data from sources
-│   └── processed/         # Processed and aggregated data
-├── static/
-│   ├── css/               # Stylesheets
-│   │   └── company_dashboard.css # Company dashboard styles
-│   └── js/                # JavaScript files
-│       └── company_dashboard.js  # Company dashboard scripts
-└── templates/
-    ├── index.html         # Main web app template
-    └── company_dashboard.html   # Company dashboard template
+│   ├── raw/                       # Raw data from sources
+│   ├── processed/                 # Processed and aggregated data
+│   └── real_downloads/            # Downloaded real data files
+│
+├── static/                         # Web app static files
+│   ├── css/
+│   │   ├── style.css              # Main dashboard styles
+│   │   └── company_dashboard.css  # Company dashboard styles
+│   └── js/
+│       ├── app.js                 # Main dashboard JavaScript
+│       └── company_dashboard.js   # Company dashboard JavaScript
+│
+└── templates/                      # HTML templates
+    ├── index.html                 # Aggregated data dashboard
+    └── company_dashboard.html     # Company-level dashboard
 ```
 
+## 📊 Features
+
+### Data Collection
+- **Multi-source Aggregation**: Collects from Massachusetts Data Hub, SBA, Census, and regional sources
+- **Real Data Support**: Framework for importing real company data from CSV/Excel
+- **Database Storage**: SQLite database for structured data storage
+
+### Data Analysis
+- Industry-level analysis
+- Regional (county-level) analysis
+- Business metrics aggregation
+- Growth trend calculation
+
+### Visualization
+- **Interactive Dashboards**: Two web applications
+  - Aggregated metrics dashboard
+  - Individual company exploration dashboard
+- **Charts & Graphs**: Interactive Plotly visualizations
+- **Data Tables**: Sortable, filterable tables
+- **Standalone HTML**: `results.html` for offline viewing
+
+### Export Options
+- Excel spreadsheets with multiple sheets
+- CSV export
+- Database export
+- HTML reports
+
+## 🔧 Usage
+
+### Generate Sample Data (Synthetic)
+```bash
+# Generate synthetic company data for demonstration
+python3 scripts/export/generate_company_data.py
+
+# Export aggregated data to Excel
+python3 scripts/export/export_to_excel.py
+```
+
+### Work with Real Data
+```bash
+# 1. Set up database
+python3 scripts/database_setup.py
+
+# 2. Import real data from CSV/Excel
+python3 scripts/export/import_real_data.py your_data.csv
+
+# 3. Export to Excel
+python3 scripts/export/export_from_database.py
+```
+
+See `docs/HOW_TO_GET_REAL_DATA.md` for detailed instructions on obtaining real Massachusetts business data.
+
+## 📚 Documentation
+
+- **`docs/HOW_TO_GET_REAL_DATA.md`** - Complete guide to getting real data
+- **`docs/QUICK_START_REAL_DATA.md`** - Quick start for real data
+- **`docs/REAL_DATA_GUIDE.md`** - Comprehensive real data guide
+- **`docs/GET_REAL_DATA.md`** - Data source information
+
+## ⚠️ Important Notes
+
+### Sample Data
+The default generated data (`scripts/export/generate_company_data.py`) contains **SYNTHETIC/SAMPLE data** for demonstration purposes:
+- Company names are algorithmically generated
+- Websites and LinkedIn URLs are placeholders (not real)
+- Use as a template/structure for real data integration
+
+### Real Data Sources
+To get real Massachusetts business data:
+1. **Massachusetts Open Data Portal** (data.mass.gov) - Free, public
+2. **U.S. Census Bureau API** - Free, requires registration
+3. **SBA API** - Free, requires registration
+4. **MA Secretary of State** - Contact for bulk data access
+5. **Commercial Providers** - Data Axle, ZoomInfo, etc.
+
+See `docs/HOW_TO_GET_REAL_DATA.md` for complete instructions.
+
+## 🛠️ Development
+
+### Scripts Overview
+
+**Data Processing:**
+- `scripts/data_processing/collect_data.py` - Collect from multiple sources
+- `scripts/data_processing/analyze_data.py` - Analyze and aggregate
+
+**Export & Generation:**
+- `scripts/export/generate_company_data.py` - Generate company records
+- `scripts/export/export_to_excel.py` - Export aggregated data
+- `scripts/export/import_real_data.py` - Import real data
+- `scripts/export/export_from_database.py` - Export from database
+
+**Real Data Collection:**
+- `scripts/real_data/collect_real_data.py` - Collect from real APIs
+- `scripts/real_data/fetch_real_companies.py` - Fetch from OpenCorporates
+- `scripts/real_data/download_ma_business_data.py` - Download from data.mass.gov
+
+## 📝 License
+
+This project is for research and analysis purposes.
+
+## 🤝 Contributing
+
+Feel free to submit issues or pull requests for improvements.
+
+## 📧 Contact
+
+For questions about Massachusetts business data:
+- **MA Secretary of State**: cis@sec.state.ma.us
+- **Data Portal**: https://data.mass.gov

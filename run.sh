@@ -8,8 +8,8 @@ echo ""
 # Check if data exists, if not collect it
 if [ ! -f "data/processed/complete_analysis.json" ]; then
     echo "Data not found. Collecting and analyzing data..."
-    python3 scripts/collect_data.py
-    python3 scripts/analyze_data.py
+    python3 scripts/data_processing/collect_data.py
+    python3 scripts/data_processing/analyze_data.py
     echo ""
 fi
 

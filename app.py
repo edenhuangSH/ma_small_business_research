@@ -83,8 +83,8 @@ if __name__ == '__main__':
     print("Checking for data...")
     if not (DATA_PROCESSED_DIR / "complete_analysis.json").exists():
         print("Data not found. Running data collection and analysis...")
-        subprocess.run([sys.executable, str(BASE_DIR / "scripts" / "collect_data.py")])
-        subprocess.run([sys.executable, str(BASE_DIR / "scripts" / "analyze_data.py")])
+        subprocess.run([sys.executable, str(BASE_DIR / "scripts" / "data_processing" / "collect_data.py")])
+        subprocess.run([sys.executable, str(BASE_DIR / "scripts" / "data_processing" / "analyze_data.py")])
     
     print("Starting Flask application...")
     app.run(debug=True, host='0.0.0.0', port=5000)
