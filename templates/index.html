@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Massachusetts Small Business Research Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Massachusetts Small Business Research Dashboard</h1>
+            <p class="subtitle">Comprehensive analysis of small business data across Massachusetts</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+                <div class="card">
+                    <h3>Total Small Businesses</h3>
+                    <div class="metric-value" id="total-businesses">-</div>
+                </div>
+                <div class="card">
+                    <h3>Total Employment</h3>
+                    <div class="metric-value" id="total-employment">-</div>
+                </div>
+                <div class="card">
+                    <h3>Total Revenue</h3>
+                    <div class="metric-value" id="total-revenue">-</div>
+                </div>
+                <div class="card">
+                    <h3>Avg Employees/Business</h3>
+                    <div class="metric-value" id="avg-employees">-</div>
+                </div>
+            </section>
+
+            <!-- Industry Analysis -->
+            <section class="chart-section">
+                <h2>Business Distribution by Industry</h2>
+                <div id="industry-chart" class="chart-container"></div>
+            </section>
+
+            <!-- Regional Analysis -->
+            <section class="chart-section">
+                <h2>Business Distribution by Region</h2>
+                <div id="regional-chart" class="chart-container"></div>
+            </section>
+
+            <!-- Employment by Industry -->
+            <section class="chart-section">
+                <h2>Employment by Industry</h2>
+                <div id="employment-chart" class="chart-container"></div>
+            </section>
+
+            <!-- Revenue by Industry -->
+            <section class="chart-section">
+                <h2>Revenue by Industry</h2>
+                <div id="revenue-chart" class="chart-container"></div>
+            </section>
+
+            <!-- Regional Comparison -->
+            <section class="chart-section">
+                <h2>Regional Comparison</h2>
+                <div id="regional-comparison-chart" class="chart-container"></div>
+            </section>
+
+            <!-- Top Industries Table -->
+            <section class="table-section">
+                <h2>Top Industries by Business Count</h2>
+                <div class="table-container">
+                    <table id="industries-table">
+                        <thead>
+                            <tr>
+                                <th>Industry</th>
+                                <th>Business Count</th>
+                                <th>Employment</th>
+                                <th>Revenue</th>
+                                <th>Avg Employees/Business</th>
+                                <th>Avg Revenue/Business</th>
+                            </tr>
+                        </thead>
+                        <tbody id="industries-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Top Regions Table -->
+            <section class="table-section">
+                <h2>Top Regions by Business Count</h2>
+                <div class="table-container">
+                    <table id="regions-table">
+                        <thead>
+                            <tr>
+                                <th>County</th>
+                                <th>Small Businesses</th>
+                                <th>Employment</th>
+                                <th>Revenue</th>
+                                <th>Avg Employees/Business</th>
+                                <th>Avg Revenue/Business</th>
+                            </tr>
+                        </thead>
+                        <tbody id="regions-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+

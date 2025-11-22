@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Massachusetts Small Business Research - Results</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .dashboard {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .chart-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 500px;
+            margin-top: 20px;
+        }
+
+        .table-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        thead {
+            background: #667eea;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85em;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .trends-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .trends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .trend-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .trend-item h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .trend-item ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .trend-item li {
+            padding: 5px 0;
+            color: #666;
+        }
+
+        .trend-item li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Massachusetts Small Business Research</h1>
+            <p class="subtitle">Comprehensive Analysis Results - Generated November 2025</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Summary Cards -->
+            <section class="summary-cards">
+                <div class="card">
+                    <h3>Total Small Businesses</h3>
+                    <div class="metric-value" id="total-businesses">700,000</div>
+                </div>
+                <div class="card">
+                    <h3>Total Employment</h3>
+                    <div class="metric-value" id="total-employment">1.5M</div>
+                </div>
+                <div class="card">
+                    <h3>Total Revenue</h3>
+                    <div class="metric-value" id="total-revenue">$318B</div>
+                </div>
+                <div class="card">
+                    <h3>Avg Employees/Business</h3>
+                    <div class="metric-value" id="avg-employees">2.1</div>
+                </div>
+            </section>
+
+            <!-- Industry Analysis -->
+            <section class="chart-section">
+                <h2>Business Distribution by Industry</h2>
+                <div id="industry-chart" class="chart-container"></div>
+            </section>
+
+            <!-- Regional Analysis -->
+            <section class="chart-section">
+                <h2>Business Distribution by Region</h2>
+                <div id="regional-chart" class="chart-container"></div>
+            </section>
+
+            <!-- Employment by Industry -->
+            <section class="chart-section">
+                <h2>Employment by Industry</h2>
+                <div id="employment-chart" class="chart-container"></div>
+            </section>
+
+            <!-- Revenue by Industry -->
+            <section class="chart-section">
+                <h2>Revenue by Industry</h2>
+                <div id="revenue-chart" class="chart-container"></div>
+            </section>
+
+            <!-- Regional Comparison -->
+            <section class="chart-section">
+                <h2>Regional Comparison</h2>
+                <div id="regional-comparison-chart" class="chart-container"></div>
+            </section>
+
+            <!-- Trends Section -->
+            <section class="trends-section">
+                <h2>Growth Trends & Insights</h2>
+                <div class="trends-grid">
+                    <div class="trend-item">
+                        <h4>Business Growth Rate</h4>
+                        <p style="font-size: 2em; color: #667eea; font-weight: bold;">15%</p>
+                        <p style="color: #666; margin-top: 10px;">Annual growth in small business count</p>
+                    </div>
+                    <div class="trend-item">
+                        <h4>Employment Growth Rate</h4>
+                        <p style="font-size: 2em; color: #667eea; font-weight: bold;">12%</p>
+                        <p style="color: #666; margin-top: 10px;">Annual growth in employment</p>
+                    </div>
+                    <div class="trend-item">
+                        <h4>Revenue Growth Rate</h4>
+                        <p style="font-size: 2em; color: #667eea; font-weight: bold;">18%</p>
+                        <p style="color: #666; margin-top: 10px;">Annual growth in revenue</p>
+                    </div>
+                    <div class="trend-item">
+                        <h4>Top Growing Industries</h4>
+                        <ul>
+                            <li>Technology</li>
+                            <li>Healthcare</li>
+                            <li>Professional Services</li>
+                        </ul>
+                    </div>
+                    <div class="trend-item">
+                        <h4>Top Growing Regions</h4>
+                        <ul>
+                            <li>Middlesex</li>
+                            <li>Suffolk</li>
+                            <li>Worcester</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top Industries Table -->
+            <section class="table-section">
+                <h2>Top Industries by Business Count</h2>
+                <div class="table-container">
+                    <table id="industries-table">
+                        <thead>
+                            <tr>
+                                <th>Industry</th>
+                                <th>Business Count</th>
+                                <th>Employment</th>
+                                <th>Revenue</th>
+                                <th>Avg Employees/Business</th>
+                                <th>Avg Revenue/Business</th>
+                            </tr>
+                        </thead>
+                        <tbody id="industries-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Top Regions Table -->
+            <section class="table-section">
+                <h2>Top Regions by Business Count</h2>
+                <div class="table-container">
+                    <table id="regions-table">
+                        <thead>
+                            <tr>
+                                <th>County</th>
+                                <th>Small Businesses</th>
+                                <th>Employment</th>
+                                <th>Revenue</th>
+                                <th>Avg Employees/Business</th>
+                                <th>Avg Revenue/Business</th>
+                            </tr>
+                        </thead>
+                        <tbody id="regions-tbody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Embedded data
+        const data = {
+            aggregated_metrics: {
+                total_small_businesses: 700000,
+                total_employment: 1500000,
+                total_revenue: 318000000000,
+                average_employees_per_business: 2.14,
+                average_revenue_per_business: 454285.71
+            },
+            industry_analysis: [
+                { industry: "Other", business_count: 100000, employment: 500000, revenue: 100000000000, avg_employees_per_business: 5.0, avg_revenue_per_business: 1000000.0 },
+                { industry: "Retail Trade", business_count: 45000, employment: 300000, revenue: 45000000000, avg_employees_per_business: 6.67, avg_revenue_per_business: 1000000.0 },
+                { industry: "Professional Services", business_count: 35000, employment: 250000, revenue: 35000000000, avg_employees_per_business: 7.14, avg_revenue_per_business: 1000000.0 },
+                { industry: "Healthcare", business_count: 28000, employment: 400000, revenue: 60000000000, avg_employees_per_business: 14.29, avg_revenue_per_business: 2142857.14 },
+                { industry: "Food Services", business_count: 25000, employment: 200000, revenue: 20000000000, avg_employees_per_business: 8.0, avg_revenue_per_business: 800000.0 },
+                { industry: "Construction", business_count: 20000, employment: 150000, revenue: 18000000000, avg_employees_per_business: 7.5, avg_revenue_per_business: 900000.0 },
+                { industry: "Manufacturing", business_count: 15000, employment: 120000, revenue: 15000000000, avg_employees_per_business: 8.0, avg_revenue_per_business: 1000000.0 },
+                { industry: "Technology", business_count: 12000, employment: 180000, revenue: 25000000000, avg_employees_per_business: 15.0, avg_revenue_per_business: 2083333.33 }
+            ],
+            regional_analysis: [
+                { county: "Other", small_businesses: 220000, employment: 220000, revenue: 33000000000, avg_employees_per_business: 1.0, avg_revenue_per_business: 150000.0 },
+                { county: "Middlesex", small_businesses: 150000, employment: 400000, revenue: 55000000000, avg_employees_per_business: 2.67, avg_revenue_per_business: 366666.67 },
+                { county: "Suffolk", small_businesses: 120000, employment: 350000, revenue: 45000000000, avg_employees_per_business: 2.92, avg_revenue_per_business: 375000.0 },
+                { county: "Worcester", small_businesses: 80000, employment: 200000, revenue: 25000000000, avg_employees_per_business: 2.5, avg_revenue_per_business: 312500.0 },
+                { county: "Essex", small_businesses: 70000, employment: 180000, revenue: 22000000000, avg_employees_per_business: 2.57, avg_revenue_per_business: 314285.71 },
+                { county: "Norfolk", small_businesses: 60000, employment: 150000, revenue: 20000000000, avg_employees_per_business: 2.5, avg_revenue_per_business: 333333.33 }
+            ]
+        };
+
+        // Format numbers
+        function formatNumber(num) {
+            if (num >= 1000000000) {
+                return (num / 1000000000).toFixed(2) + 'B';
+            } else if (num >= 1000000) {
+                return (num / 1000000).toFixed(2) + 'M';
+            } else if (num >= 1000) {
+                return (num / 1000).toFixed(2) + 'K';
+            }
+            return num.toLocaleString();
+        }
+
+        function formatCurrency(num) {
+            if (num >= 1000000000) {
+                return '$' + (num / 1000000000).toFixed(2) + 'B';
+            } else if (num >= 1000000) {
+                return '$' + (num / 1000000).toFixed(2) + 'M';
+            } else if (num >= 1000) {
+                return '$' + (num / 1000).toFixed(2) + 'K';
+            }
+            return '$' + num.toLocaleString();
+        }
+
+        // Create visualizations
+        function createVisualizations() {
+            const industries = data.industry_analysis;
+            const regions = data.regional_analysis;
+
+            // Industry pie chart
+            Plotly.newPlot('industry-chart', [{
+                type: 'pie',
+                labels: industries.map(i => i.industry),
+                values: industries.map(i => i.business_count),
+                hole: 0.4,
+                marker: {
+                    colors: ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#00f2fe', '#43e97b', '#fa709a', '#fee140']
+                },
+                textinfo: 'label+percent',
+                textposition: 'outside'
+            }], {
+                margin: { t: 0, b: 0, l: 0, r: 0 },
+                showlegend: true
+            });
+
+            // Regional pie chart
+            Plotly.newPlot('regional-chart', [{
+                type: 'pie',
+                labels: regions.map(r => r.county),
+                values: regions.map(r => r.small_businesses),
+                hole: 0.4,
+                marker: {
+                    colors: ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#00f2fe', '#43e97b']
+                },
+                textinfo: 'label+percent',
+                textposition: 'outside'
+            }], {
+                margin: { t: 0, b: 0, l: 0, r: 0 },
+                showlegend: true
+            });
+
+            // Employment bar chart
+            Plotly.newPlot('employment-chart', [{
+                type: 'bar',
+                x: industries.map(i => i.industry),
+                y: industries.map(i => i.employment),
+                marker: { color: '#667eea' }
+            }], {
+                margin: { t: 20, b: 100, l: 60, r: 20 },
+                xaxis: { tickangle: -45 },
+                yaxis: { title: 'Employment' }
+            });
+
+            // Revenue bar chart
+            Plotly.newPlot('revenue-chart', [{
+                type: 'bar',
+                x: industries.map(i => i.industry),
+                y: industries.map(i => i.revenue),
+                marker: { color: '#764ba2' }
+            }], {
+                margin: { t: 20, b: 100, l: 60, r: 20 },
+                xaxis: { tickangle: -45 },
+                yaxis: { title: 'Revenue ($)' }
+            });
+
+            // Regional comparison
+            Plotly.newPlot('regional-comparison-chart', [
+                {
+                    name: 'Small Businesses',
+                    type: 'bar',
+                    x: regions.map(r => r.county),
+                    y: regions.map(r => r.small_businesses),
+                    marker: { color: '#667eea' }
+                },
+                {
+                    name: 'Employment',
+                    type: 'bar',
+                    x: regions.map(r => r.county),
+                    y: regions.map(r => r.employment),
+                    marker: { color: '#764ba2' }
+                },
+                {
+                    name: 'Revenue',
+                    type: 'bar',
+                    x: regions.map(r => r.county),
+                    y: regions.map(r => r.revenue),
+                    marker: { color: '#f093fb' }
+                }
+            ], {
+                barmode: 'group',
+                margin: { t: 20, b: 100, l: 60, r: 20 },
+                xaxis: { tickangle: -45 },
+                yaxis: { title: 'Value' },
+                legend: { x: 0, y: 1 }
+            });
+
+            // Industries table
+            const industriesTbody = document.getElementById('industries-tbody');
+            industries.forEach(industry => {
+                const row = industriesTbody.insertRow();
+                row.insertCell(0).textContent = industry.industry;
+                row.insertCell(1).textContent = formatNumber(industry.business_count);
+                row.insertCell(2).textContent = formatNumber(industry.employment);
+                row.insertCell(3).textContent = formatCurrency(industry.revenue);
+                row.insertCell(4).textContent = industry.avg_employees_per_business.toFixed(1);
+                row.insertCell(5).textContent = formatCurrency(industry.avg_revenue_per_business);
+            });
+
+            // Regions table
+            const regionsTbody = document.getElementById('regions-tbody');
+            regions.forEach(region => {
+                const row = regionsTbody.insertRow();
+                row.insertCell(0).textContent = region.county;
+                row.insertCell(1).textContent = formatNumber(region.small_businesses);
+                row.insertCell(2).textContent = formatNumber(region.employment);
+                row.insertCell(3).textContent = formatCurrency(region.revenue);
+                row.insertCell(4).textContent = region.avg_employees_per_business.toFixed(1);
+                row.insertCell(5).textContent = formatCurrency(region.avg_revenue_per_business);
+            });
+        }
+
+        // Initialize when page loads
+        window.addEventListener('DOMContentLoaded', createVisualizations);
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Massachusetts Companies Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/company_dashboard.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Massachusetts Small Business Companies Dashboard</h1>
+            <p class="subtitle">Explore individual company data (2021-2025)</p>
+        </header>
+
+        <!-- Summary Cards -->
+        <section class="summary-cards">
+            <div class="card">
+                <h3>Total Companies</h3>
+                <div class="metric-value" id="total-companies">-</div>
+            </div>
+            <div class="card">
+                <h3>Total Employees</h3>
+                <div class="metric-value" id="total-employees">-</div>
+            </div>
+            <div class="card">
+                <h3>Total Revenue</h3>
+                <div class="metric-value" id="total-revenue">-</div>
+            </div>
+            <div class="card">
+                <h3>Avg Employees/Company</h3>
+                <div class="metric-value" id="avg-employees">-</div>
+            </div>
+            <div class="card">
+                <h3>Avg Revenue/Company</h3>
+                <div class="metric-value" id="avg-revenue">-</div>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="filters-section">
+            <div class="filters">
+                <input type="text" id="search-input" placeholder="Search by company name or city..." class="search-box">
+                
+                <select id="industry-filter" class="filter-select">
+                    <option value="">All Industries</option>
+                </select>
+                
+                <select id="county-filter" class="filter-select">
+                    <option value="">All Counties</option>
+                </select>
+                
+                <select id="year-filter" class="filter-select">
+                    <option value="">All Years</option>
+                </select>
+                
+                <button id="reset-filters" class="btn-reset">Reset</button>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-grid">
+            <div class="chart-card">
+                <h2>Companies by Industry</h2>
+                <div id="industry-chart" class="chart-container"></div>
+            </div>
+            
+            <div class="chart-card">
+                <h2>Companies by County</h2>
+                <div id="county-chart" class="chart-container"></div>
+            </div>
+            
+            <div class="chart-card">
+                <h2>Companies by Year</h2>
+                <div id="year-chart" class="chart-container"></div>
+            </div>
+            
+            <div class="chart-card">
+                <h2>Revenue by Industry</h2>
+                <div id="revenue-chart" class="chart-container"></div>
+            </div>
+        </section>
+
+        <!-- Data Table -->
+        <section class="table-section">
+            <div class="table-header">
+                <h2>Company Data</h2>
+                <div class="table-controls">
+                    <span id="results-count"></span>
+                    <select id="per-page-select" class="per-page-select">
+                        <option value="25">25 per page</option>
+                        <option value="50" selected>50 per page</option>
+                        <option value="100">100 per page</option>
+                        <option value="200">200 per page</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="table-wrapper">
+                <table id="companies-table">
+                    <thead>
+                        <tr>
+                            <th>Company Name</th>
+                            <th>Industry</th>
+                            <th>County</th>
+                            <th>City</th>
+                            <th>Year</th>
+                            <th>Employees</th>
+                            <th>Revenue</th>
+                            <th>Business Type</th>
+                            <th>Status</th>
+                            <th>Website</th>
+                            <th>LinkedIn</th>
+                            <th>Data Source</th>
+                        </tr>
+                    </thead>
+                    <tbody id="companies-tbody">
+                        <tr>
+                            <td colspan="10" class="loading">Loading data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="pagination" id="pagination">
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/company_dashboard.js') }}"></script>
+</body>
+</html>
+
